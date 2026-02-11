@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage Example</title>
+</head>
+<body>
+
+    <form onsubmit="return setData()">
+        <input type="text" id="name" placeholder="Enter your name">
+        <input type="submit" value="Save">
+    </form>
+
+    <button onclick="deleteData()">Clear</button>
+
+    <script>
+        function setData() {
+            let username = document.getElementById("name").value;
+
+            if (username === "") {
+                alert("Please enter your name");
+                return false; // stop form submission
+            }
+
+            localStorage.setItem("User Name", username);
+            alert("Data saved successfully!");
+
+            return false; // prevent page refresh
+        }
+
+        function deleteData() {
+            localStorage.removeItem("User Name");
+            alert("Stored data cleared!");
+        }
+    </script>
+
+</body>
+</html>
